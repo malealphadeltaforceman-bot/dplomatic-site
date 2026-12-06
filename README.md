@@ -1,6 +1,6 @@
-# d.plomatic Robotics LLC
+# d.plomatic robotics LLC
 
-Static placeholder site for **d.plomatic Robotics LLC**. Plain HTML, CSS, and a few lines of JavaScript. No build step.
+Static site for **d.plomatic robotics LLC**. Plain HTML, CSS, and a few lines of JavaScript. No build step.
 
 ## Preview locally
 
@@ -11,8 +11,6 @@ python3 -m http.server 8765
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
 
 ## GitHub Pages
-
-After merge to `main`, enable Pages:
 
 **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/` (root).**
 
