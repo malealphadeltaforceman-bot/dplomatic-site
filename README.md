@@ -1,6 +1,10 @@
 # d.plomatic robotics LLC
 
-Static site for **d.plomatic robotics LLC**. Plain HTML, CSS, and a few lines of JavaScript. No build step.
+Static site for **d.plomatic robotics LLC**. Plain HTML, CSS, and a few lines of JavaScript. No build step. Brand art is in `assets/`.
+
+## Responsible technology
+
+The public charter is a draft, to be adopted January 1, 2027. It is summarized at [charter/](charter/): peaceful and constructive use, limited data collection, and no claim of certification. The privacy note is at [privacy/](privacy/).
 
 ## Preview locally
 
