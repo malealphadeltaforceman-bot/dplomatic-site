@@ -17,17 +17,36 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "d.plomatic robotics LLC",
-        "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
-        "logo": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/assets/logo-chrome.png",
-        "founder": { "@type": "Person", "name": "David M. Patchanian Jr." },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Pensacola",
-          "addressRegion": "FL",
-          "addressCountry": "US"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization",
+            "name": "d.plomatic robotics LLC",
+            "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
+            "logo": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/assets/logo-chrome.png",
+            "founder": {
+              "@type": "Person",
+              "name": "David M. Patchanian Jr."
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pensacola",
+              "addressRegion": "FL",
+              "addressCountry": "US"
+            },
+            "sameAs": ["https://www.instagram.com/dplomaticrobotics/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#website",
+            "name": "d.plomatic robotics LLC",
+            "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
+            "publisher": { "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization" },
+            "copyrightHolder": { "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization" },
+            "copyrightYear": 2026,
+            "copyrightNotice": "All content and assets owned by d.plomatic robotics LLC · David Patchanian, Founder."
+          }
+        ]
       }
     </script>
   </head>
@@ -86,7 +105,7 @@
     <footer class="site-footer">
       <div class="section-inner">
         <p class="footer-links"><a href="../charter/">charter</a> <a href="../privacy/">privacy</a> <a href="../learn/">demo lab</a> <a href="../podcast/">podcast</a> <a href="../about/">about</a></p>
-        <p>© 2026 d.plomatic robotics LLC (formation pending).</p>
+        <p>© 2026 d.plomatic robotics LLC (formation pending). All content and assets owned by d.plomatic robotics LLC · David Patchanian, Founder.</p>
       </div>
     </footer>
     <script src="../js/main.js"></script>

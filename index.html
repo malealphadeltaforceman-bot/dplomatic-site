@@ -32,21 +32,36 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "d.plomatic robotics LLC",
-        "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
-        "logo": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/assets/logo-chrome.png",
-        "founder": {
-          "@type": "Person",
-          "name": "David M. Patchanian Jr."
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Pensacola",
-          "addressRegion": "FL",
-          "addressCountry": "US"
-        },
-        "sameAs": ["https://www.instagram.com/dplomaticrobotics/"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization",
+            "name": "d.plomatic robotics LLC",
+            "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
+            "logo": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/assets/logo-chrome.png",
+            "founder": {
+              "@type": "Person",
+              "name": "David M. Patchanian Jr."
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pensacola",
+              "addressRegion": "FL",
+              "addressCountry": "US"
+            },
+            "sameAs": ["https://www.instagram.com/dplomaticrobotics/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#website",
+            "name": "d.plomatic robotics LLC",
+            "url": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/",
+            "publisher": { "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization" },
+            "copyrightHolder": { "@id": "https://malealphadeltaforceman-bot.github.io/dplomatic-site/#organization" },
+            "copyrightYear": 2026,
+            "copyrightNotice": "All content and assets owned by d.plomatic robotics LLC · David Patchanian, Founder."
+          }
+        ]
       }
     </script>
   </head>
@@ -214,6 +229,14 @@
           <ul class="work-list">
             <li>
               <article class="card work-card">
+                <p class="card-index">live · unofficial companion modules</p>
+                <h3>gnARly</h3>
+                <p>A d.plomatic robotics LLC product: unofficial companion modules for robotics study, open in the browser. Course names, when they appear, are plain-text labels only. The modules are proposed and unofficial. They do not imply that any university has adopted, endorsed, or affiliated with them, and this site uses no university logos. d.plomatic robotics LLC · David Patchanian, Founder. Scientific material and research by Johnny Godowski - Robot Science.</p>
+                <p class="source"><a href="https://malealphadeltaforceman-bot.github.io/gnarly/">Public site</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="card work-card">
                 <p class="card-index">starter kit · unpublished</p>
                 <h3>Techno Ghost</h3>
                 <p>A faceless robotics-education project. One idea is explained five ways, from a curious beginner through hobbyist, engineer, and researcher to a frontier reader. The subjects named in the plan are mechanical design, actuators, control, perception, SLAM, manipulation, humanoids, and embodied AI. The repository holds that ladder, sample scripts, and a Python pipeline skeleton that drafts, fact-checks, and schedules posts. Its status note says no accounts are connected and nothing has been published.</p>
@@ -231,7 +254,7 @@
               <article class="card work-card">
                 <p class="card-index">site live · episodes not released</p>
                 <h3>The Benedict Boys</h3>
-                <p>A conversation show hosted by David Patchanian, Julian Comprix, and Johnny C. Godowski, produced by Mirai Productions LLC. The public site is up, with English copy and German and Japanese drafts. Pensacola is described as the testbed, Julian is based in Wiesbaden, and David is heading to Tokyo. The first three episodes, and the Apple Podcasts, Spotify, and YouTube listings, are marked coming soon. The notify form does not save or send an address.</p>
+                <p>A conversation show hosted by David Patchanian, Julian Comprix, and Johnny C. Godowski, a production of d.plomatic robotics LLC. The public site is up, with English copy and German and Japanese drafts. Pensacola is described as the testbed, Julian is based in Wiesbaden, and David is heading to Tokyo. The first three episodes, and the Apple Podcasts, Spotify, and YouTube listings, are marked coming soon. The notify form does not save or send an address.</p>
                 <p class="source"><a href="https://malealphadeltaforceman-bot.github.io/benedictboys/">Public site</a></p>
               </article>
             </li>
@@ -308,7 +331,7 @@
       <div class="section-inner">
         <img class="lockup" src="assets/lockup.png" width="900" height="280" alt="d.plomatic robotics LLC" loading="lazy">
         <p class="footer-links"><a href="charter/">charter</a> <a href="privacy/">privacy</a> <a href="learn/">demo lab</a> <a href="podcast/">podcast</a> <a href="about/">about</a></p>
-        <p>© 2026 d.plomatic robotics LLC (formation pending).</p>
+        <p>© 2026 d.plomatic robotics LLC (formation pending). All content and assets owned by d.plomatic robotics LLC · David Patchanian, Founder.</p>
       </div>
     </footer>
     <script src="js/main.js"></script>
