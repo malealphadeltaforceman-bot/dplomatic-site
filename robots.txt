@@ -1,0 +1,8 @@
+# d.plomatic robotics LLC · David Patchanian, Founder
+# Note: this site is served from a GitHub Pages project path (/dplomatic-site/).
+# Crawlers only read robots.txt at the host root, so submit the sitemap below
+# directly in Google Search Console as well.
+User-agent: *
+Allow: /
+
+Sitemap: https://malealphadeltaforceman-bot.github.io/dplomatic-site/sitemap.xml
