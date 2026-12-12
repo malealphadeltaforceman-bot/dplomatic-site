@@ -701,6 +701,12 @@ a {
   letter-spacing: 0.03em;
 }
 
+.shop-card .shop-price .shop-reg {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 360;
+}
+
 .shop-card .shop-sale {
   color: var(--magenta);
   font-family: var(--mono);
