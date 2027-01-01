@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!-- design-decisions
+1. Role: the living owner's manual included with every d.plomatic robotics LLC product.
+2. Stance: a product manual should not go stale the day the box is opened; buyers deserve help that improves after the sale.
+3. Sections: walker = assembly checklist; keychains = caring for and reordering personal prints; classroom = upcoming lessons and free sampler; design = choosing file formats and printing well; what's new = dated changes; repeat = discount through the original platform.
+4. Interactions: tickable assembly checklist, file-purpose selector, classroom lesson pattern, copyable discount code, language switch.
+5. The sting: keep the card; the same code will show whatever comes next.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d.plomatic robotics LLC · Buyer Hub</title>
+<meta name="description" content="Assembly help, print tips, classroom updates and repeat-buyer extras from d.plomatic robotics LLC.">
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">d.plomatic robotics LLC</div>
+  <button id="lang" type="button" aria-label="日本語に切り替え">日本語</button>
+</header>
+<main class="wrap">
+<section class="intro" id="top">
+  <p class="eyebrow"><span class="en">Buyer Hub · Updated January 1, 2027</span><span class="ja" lang="ja">購入者サポート · 2027年1月1日更新</span></p>
+  <h1><span class="en">Keep your card.<br>This page keeps growing.</span><span class="ja" lang="ja">このページは、<br>これからも更新されます。</span></h1>
+  <p class="lede"><span class="en">Thank you for choosing d.plomatic robotics LLC. Find help for what you bought below. The same QR code you scanned will bring you back here when we add new instructions, parts, files and lessons.</span><span class="ja" lang="ja">d.plomatic robotics LLCをご利用いただきありがとうございます。ご購入いただいた商品のサポートは以下からご覧いただけます。説明、パーツ、データ、レッスンを追加した後も、同じQRコードでこのページを開けます。</span></p>
+  <div id="landed" class="landed" hidden></div>
+  <nav aria-label="Buyer hub sections">
+    <a href="#walker" target="_blank" rel="noopener noreferrer"><span class="en">Walker kit</span><span class="ja" lang="ja">歩行ロボットキット</span></a>
+    <a href="#keychains" target="_blank" rel="noopener noreferrer"><span class="en">Keychains & prints</span><span class="ja" lang="ja">キーホルダー・プリント</span></a>
+    <a href="#classroom" target="_blank" rel="noopener noreferrer"><span class="en">Classroom</span><span class="ja" lang="ja">教室向け教材</span></a>
+    <a href="#design" target="_blank" rel="noopener noreferrer"><span class="en">Custom 3D / CAD</span><span class="ja" lang="ja">3D・CAD設計</span></a>
+    <a href="#whats-new" target="_blank" rel="noopener noreferrer"><span class="en">What's new</span><span class="ja" lang="ja">新着情報</span></a>
+    <a href="#repeat-buyer" target="_blank" rel="noopener noreferrer" class="accent"><span class="en">Repeat-buyer discount</span><span class="ja" lang="ja">リピート割引</span></a>
+  </nav>
+</section>
+
+<section id="walker">
+  <p class="eyebrow">01 / ResonantRunner</p>
+  <h2><span class="en">ResonantRunner desktop walker kit</span><span class="ja" lang="ja">ResonantRunner 卓上型歩行ロボットキット</span></h2>
+  <p><span class="en">A two-legged model designed to walk down a gentle slope with no motor or battery. Mercari kit price: ¥6,800, shipping included. Designed size: about 45 cm tall.</span><span class="ja" lang="ja">モーターや電池を使わず、ゆるやかな斜面を歩くように設計された二足歩行モデルです。メルカリのキット価格は6,800円（送料込み）です。設計上の高さは約45cmです。</span></p>
+  <div class="note"><p><span class="en"><strong>CAD preview, not yet test-printed.</strong> These assembly steps are written from the design and will be updated after a physical assembly.</span><span class="ja" lang="ja"><strong>CADプレビューに基づく説明です。試験印刷はまだ行っていません。</strong>組み立て手順は設計データをもとに作成しており、実際の組み立て後に更新します。</span></p></div>
+  <dl class="specs">
+    <div><dt><span class="en">Elastic cord</span><span class="ja" lang="ja">弾性コード</span></dt><dd>1/8″ · 3.2 mm</dd></div>
+    <div><dt><span class="en">Designed for printing on</span><span class="ja" lang="ja">印刷に使用するプリンター</span></dt><dd>Bambu Lab A1 mini</dd></div>
+    <div><dt><span class="en">Material</span><span class="ja" lang="ja">素材</span></dt><dd>PLA</dd></div>
+    <div><dt><span class="en">Bring yourself</span><span class="ja" lang="ja">ご用意いただくもの</span></dt><dd><span class="en">Glue, sandpaper</span><span class="ja" lang="ja">接着剤、紙やすり</span></dd></div>
+  </dl>
+  <h3><span class="en">Assembly steps</span><span class="ja" lang="ja">組み立て手順</span></h3>
+  <div class="progress-row"><span id="progress-text" aria-live="polite"></span><button type="button" id="reset-steps" class="textbtn"><span class="en">Reset</span><span class="ja" lang="ja">リセット</span></button></div>
+  <div class="bar" aria-hidden="true"><div id="progress-bar"></div></div>
+  <ol class="steps">
+  <li><label><input type="checkbox" class="stepcheck" data-step="0"><span><strong><span class="en">Sort the parts</span><span class="ja" lang="ja">部品を分ける</span></strong><span class="stepbody"><span class="en">Separate the left leg, the right leg and the pelvis parts. Keep pins and washers in a small tray and group the pins by length. The kit is designed for a Bambu Lab A1 mini; if you printed it yourself, use 3.2 mm elastic cord. If anything is missing, message the seller through your original order.</span><span class="ja" lang="ja">左脚、右脚、骨盤の部品に分けてください。ピンとワッシャーは小さなお盆に入れ、ピンは長さごとに分けておきます。キットはBambu Lab A1 miniで印刷するように設計されています。不足している部品があれば、ご購入時の取引メッセージでお知らせください。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="1"><span><strong><span class="en">Free up the joints</span><span class="ja" lang="ja">関節の動きを確認する</span></strong><span class="stepbody"><span class="en">Remove any leftover support material. Fit pins and washers gently and check that each joint swings freely. If a joint is tight, lightly smooth the pin with fine sandpaper. Do not force it: PLA pins can break.</span><span class="ja" lang="ja">サポート材の残りを取り除いてください。ピンとワッシャーを仮に取り付け、関節がスムーズに動くか確認します。きつい場合は、細かい紙やすりでピンを軽く整えてください。PLAのピンは割れることがあるため、無理に押し込まないでください。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="2"><span><strong><span class="en">Join the two pelvis halves</span><span class="ja" lang="ja">骨盤の2つの部品をつなぐ</span></strong><span class="stepbody"><span class="en">Dry-fit the pelvis halves with the four alignment dowels. When they line up, glue the halves together with a little instant glue or two-part epoxy (not included). An adult should handle the glue. Let it set fully before continuing.</span><span class="ja" lang="ja">骨盤の2つの部品を、4本の位置合わせピンで仮合わせしてください。位置が合ったら、瞬間接着剤または2液性エポキシ接着剤（付属しません）を少量使って接着します。接着剤は大人が扱ってください。完全に固まるまで次に進まないでください。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="3"><span><strong><span class="en">Build both legs</span><span class="ja" lang="ja">両脚を組み立てる</span></strong><span class="stepbody"><span class="en">Assemble the left and right legs separately; they are mirror images. Connect the thigh, knee links, shank and foot with the joint pins and washers, and fit the knee plates to both legs in matching positions. The hip block sits at the top of each thigh. Work through one leg, then match the second leg to it.</span><span class="ja" lang="ja">左右の脚は左右対称です。別々に組み立ててください。太もも、膝のリンク、すね、足をジョイントピンとワッシャーでつなぎ、膝のプレートを左右対称に取り付けます。股関節の部品は、太ももの上端に付きます。片脚を組み立ててから、もう片脚を同じ形に組み立ててください。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="4"><span><strong><span class="en">Attach the legs to the pelvis</span><span class="ja" lang="ja">脚を骨盤に取り付ける</span></strong><span class="stepbody"><span class="en">Fit each leg's hip block into its hip socket on the pelvis. Hold the walker upright and gently swing both legs. They should move back and forth without rubbing against the pelvis.</span><span class="ja" lang="ja">左右の脚の股関節を、骨盤の受け口にはめてください。本体を立て、両脚をゆっくり動かします。脚が骨盤にこすれることなく前後に振れるか確認してください。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="5"><span><strong><span class="en">Add the elastic cord</span><span class="ja" lang="ja">弾性コードを取り付ける</span></strong><span class="stepbody"><span class="en">Use 1/8 inch (3.2 mm) elastic cord, which the Mercari kit listing includes. Connect the elastic between the hip area and the legs, using the same arrangement on the left and right. Tie adjustable knots. Add only enough tension for the legs to return gently; they must still swing freely. The exact cord length and routing have not yet been confirmed on a finished build, and will be added here later.</span><span class="ja" lang="ja">直径1/8インチ（約3.2mm）の弾性コードを使います。骨盤付近と脚を弾性コードでつなぎ、左右を同じように取り付けてください。調整できる結び方にして、脚がゆっくり戻る程度の張りにします。脚が自由に振れる余裕を残してください。正確なコードの長さと通し方は、完成品での確認後にこのページへ追加します。</span></span></span></label></li>
+  <li><label><input type="checkbox" class="stepcheck" data-step="6"><span><strong><span class="en">Try a gentle slope</span><span class="ja" lang="ja">ゆるやかな斜面で試す</span></strong><span class="stepbody"><span class="en">Place the walker on a smooth board raised slightly at one end, starting at about 3 to 5 degrees. Give it a very light sideways nudge rather than pushing it forward. If it stops, change one thing at a time: slope, cord tension or joint movement.</span><span class="ja" lang="ja">板の片側を少し持ち上げて、3〜5度ほどのなめらかな斜面を用意してください。前に押すのではなく、横からそっと動かしてスタートさせます。止まってしまう場合は、斜面の角度、コードの張り、関節の動きのうち、一度に一つだけ調整してください。</span></span></span></label></li>
+  </ol>
+  <div class="panel">
+    <label for="angle"><strong><span class="en">Slope calculator</span><span class="ja" lang="ja">斜面の計算</span></strong></label>
+    <div class="controls">
+      <label><span class="en">Board length (mm)</span><span class="ja" lang="ja">板の長さ（mm）</span><input id="board" type="number" min="100" max="3000" step="50" value="800"></label>
+      <label><span class="en">Angle</span><span class="ja" lang="ja">角度</span>: <output id="angle-out">4</output>°<input id="angle" type="range" min="1" max="10" step="0.5" value="4"></label>
+    </div>
+    <svg id="ramp" viewBox="0 0 320 120" role="img" aria-label="Ramp diagram"><path d="M10 105H310"/><path id="ramp-shape"/></svg>
+    <p id="rise" aria-live="polite"></p>
+  </div>
+  <p class="muted"><span class="en">Small parts: assemble with an adult and keep away from young children. Keep PLA away from heat, such as a car in summer. If a part is missing or damaged, contact the seller through the platform where you bought the kit.</span><span class="ja" lang="ja">小さな部品があります。大人の方と一緒に組み立て、小さなお子様の手の届かない場所で保管してください。PLAは熱に弱いため、夏の車内など高温の場所を避けてください。不足や破損があった場合は、購入したサービスのメッセージで販売者にご連絡ください。</span></p>
+</section>
+
+<section id="keychains">
+  <p class="eyebrow">02 / <span class="en">Personal prints</span><span class="ja" lang="ja">オーダーメイド</span></p>
+  <h2><span class="en">Name keychains and custom prints</span><span class="ja" lang="ja">ネームキーホルダーとカスタムプリント</span></h2>
+  <p><span class="en">Your name, in raised plastic. Before your custom piece is made, check the spelling in the confirmation message on your order.</span><span class="ja" lang="ja">お好きな文字を立体的にプリントします。オーダー品の製作前に、取引メッセージで文字の表記をご確認ください。</span></p>
+  <div class="panel">
+    <h3><span class="en">Plan your next name keychain</span><span class="ja" lang="ja">次のネームキーホルダーを考える</span></h3>
+    <label for="name-input"><span class="en">Try up to 8 characters</span><span class="ja" lang="ja">8文字まで入力できます</span></label>
+    <input id="name-input" type="text" maxlength="8" value="TARO" autocomplete="off">
+    <div class="keypreview"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="6"/></svg><span id="name-preview">TARO</span></div>
+    <p id="name-count" class="muted"></p>
+    <p class="muted"><span class="en">Mercari name keychains take up to 8 hiragana, katakana or alphanumeric characters. Nothing you type here is sent anywhere; send your chosen text in a message on the platform where you ordered.</span><span class="ja" lang="ja">メルカリのネームキーホルダーは、ひらがな、カタカナ、英数字で最大8文字です。ここに入力した内容は送信されません。ご希望の文字は、購入したサービスのメッセージでお知らせください。</span></p>
+  </div>
+  <div id="prints">
+  <h3><span class="en">Caring for custom prints</span><span class="ja" lang="ja">プリント品のお手入れ</span></h3>
+  <ul>
+    <li><span class="en">Wipe with a soft, slightly damp cloth. Do not use solvents.</span><span class="ja" lang="ja">やわらかい布を少し湿らせて拭いてください。溶剤は使わないでください。</span></li>
+    <li><span class="en">Keep PLA out of hot cars and strong sunlight. Heat can bend thin parts.</span><span class="ja" lang="ja">PLAは暑い車内や強い日差しを避けて保管してください。熱で薄い部品が曲がることがあります。</span></li>
+    <li><span class="en">Open a key ring gently; pulling hard on the printed loop can crack it.</span><span class="ja" lang="ja">キーリングは無理にこじ開けないでください。プリントした輪に強い力がかかると割れることがあります。</span></li>
+    <li><span class="en">Visible layer lines are normal for FDM printing.</span><span class="ja" lang="ja">積層痕が見えるのは、FDM方式の3Dプリントの特徴です。</span></li>
+    <li><span class="en">For a replacement, a matching second copy or a resized version, send photos and measurements through your original order message.</span><span class="ja" lang="ja">同じものをもう一つ作りたい場合や、サイズを変えたい場合は、購入時の取引メッセージで写真や寸法をお送りください。</span></li>
+  </ul>
+  </div>
+</section>
+
+<section id="classroom">
+  <p class="eyebrow">03 / <span class="en">For teachers and students</span><span class="ja" lang="ja">先生と生徒の方へ</span></p>
+  <h2><span class="en">STEM Classroom Pack</span><span class="ja" lang="ja">STEM教室向け教材</span></h2>
+  <p><span class="en">The high-school Classroom Pack explores walking and movement through physics: gravity, energy, resonance and stability. The models are CAD previews, not yet test-printed.</span><span class="ja" lang="ja">高校生向けの教室用教材では、重力、エネルギー、共振、安定性など、物理学の視点から歩行や動きを学びます。モデルはCADプレビューで、試験印刷はまだ行っていません。</span></p>
+  <div class="panel">
+    <h3><span class="en">Start with a free sampler</span><span class="ja" lang="ja">無料サンプルから始める</span></h3>
+    <p><span class="en">The classroom series includes plans for a free sampler. <strong>Walking downhill with no motor</strong> is a 10–15 minute exit ticket with student questions and a teacher answer page. A separate free activity compares falcon feathers. Ask the seller through your classroom platform for the free sampler.</span><span class="ja" lang="ja">教室向けシリーズでは無料サンプルを準備しています。<strong>「Walking downhill with no motor」</strong>は、生徒用の問題と先生用の解答を含む10〜15分の小テストです。ハヤブサの羽を比較する無料アクティビティも別に用意しています。無料サンプルについては、教材をご利用のサービス上で販売者にお問い合わせください。</span></p>
+  </div>
+  <h3><span class="en">Lessons now in the pack</span><span class="ja" lang="ja">現在のレッスン</span></h3>
+  <ol>
+    <li><span class="en">Resonance and natural frequency</span><span class="ja" lang="ja">共振と固有振動数</span></li>
+    <li><span class="en">From the rimless wheel to a passive walker</span><span class="ja" lang="ja">リムのない車輪から受動歩行へ</span></li>
+    <li><span class="en">Compass gait and slope stability</span><span class="ja" lang="ja">コンパス歩行と斜面での安定性</span></li>
+    <li><span class="en">Biology: legs, tendons and springs</span><span class="ja" lang="ja">生物の脚、腱、ばね</span></li>
+    <li><span class="en">The running leg as a pendulum oscillator</span><span class="ja" lang="ja">振り子として見る走る脚</span></li>
+    <li><span class="en">Build your ResonantRunner</span><span class="ja" lang="ja">ResonantRunnerを組み立てる</span></li>
+  </ol>
+  <h3><span class="en">Upcoming lessons and additions</span><span class="ja" lang="ja">今後追加予定のレッスンと教材</span></h3>
+  <ul class="timeline">
+    <li><span class="en"><strong>How steep is too steep?</strong> A 45-minute lesson on slope, energy and stability, with a worksheet, answer key and rubric.</span><span class="ja" lang="ja"><strong>斜面はどこまで急でもよい？</strong> 斜面、エネルギー、安定性を学ぶ45分のレッスン。ワークシート、解答、評価基準付きです。</span></li>
+    <li><span class="en"><strong>Measuring a walking model.</strong> A follow-up student worksheet for recording observations and comparing results.</span><span class="ja" lang="ja"><strong>歩行モデルの計測。</strong> 観察した内容を記録し、結果を比較するためのワークシートです。</span></li>
+    <li><span class="en"><strong>Comparing structures in living things.</strong> Dedicated follow-up activities applying the same physics ideas to other biological movements.</span><span class="ja" lang="ja"><strong>生き物の構造を比較する。</strong> 同じ物理学の考え方を、生き物のほかの動きに応用するアクティビティです。</span></li>
+    <li><span class="en"><strong>Classroom slides and additional worksheets.</strong> We will add these here or in the updated classroom files when they are ready.</span><span class="ja" lang="ja"><strong>授業用スライドと追加ワークシート。</strong> 準備ができ次第、このページまたは更新版の教材に追加します。</span></li>
+  </ul>
+  <div class="panel">
+    <label for="lesson-angle"><strong><span class="en">Warm-up: gravitational energy on a ramp</span><span class="ja" lang="ja">導入：斜面での重力による位置エネルギー</span></strong></label>
+    <p><span class="en">A 0.5 kg model starts at the top of an 0.8 m ramp. Change the angle to see how much gravitational potential energy it loses on the way down.</span><span class="ja" lang="ja">質量0.5kgのモデルが、長さ0.8mの斜面を下ります。角度を変えると、失われる重力による位置エネルギーがどう変わるか確認できます。</span></p>
+    <input id="lesson-angle" type="range" min="1" max="15" step="1" value="4">
+    <p id="energy" aria-live="polite"></p>
+  </div>
+  <p class="muted"><span class="en">Science: Johnny Godowski. For classroom sets or district licenses, contact the seller on the platform where you found the pack.</span><span class="ja" lang="ja">科学監修：Johnny Godowski。授業用セットや教育機関向けライセンスについては、教材を見つけたサービス上で販売者にご連絡ください。</span></p>
+</section>
+
+<section id="design">
+  <p class="eyebrow">04 / <span class="en">Custom 3D design and CAD</span><span class="ja" lang="ja">3Dデザイン・CAD</span></p>
+  <h2><span class="en">Using your 3D and CAD files</span><span class="ja" lang="ja">3D・CADデータの使い方</span></h2>
+  <p><span class="en">Keep the delivered files together in one folder. Work on a copy so you always have the original.</span><span class="ja" lang="ja">納品されたファイルは同じフォルダーに保存してください。編集するときはコピーを使い、元のファイルを残しておきましょう。</span></p>
+  <h3><span class="en">Which file should I open?</span><span class="ja" lang="ja">どのファイルを開けばよいですか？</span></h3>
+  <div class="choices" role="group" aria-label="Choose a use">
+    <button type="button" data-format="STL" aria-pressed="true"><span class="en">Print one part</span><span class="ja" lang="ja">部品を印刷する</span></button>
+    <button type="button" data-format="3MF" aria-pressed="false"><span class="en">Use the print layout</span><span class="ja" lang="ja">印刷レイアウトを使う</span></button>
+    <button type="button" data-format="STEP" aria-pressed="false"><span class="en">Edit the design</span><span class="ja" lang="ja">設計を編集する</span></button>
+  </div>
+  <div class="formats">
+    <article data-fmt="STL"><h3>STL</h3><p><span class="en">A mesh of triangles describing the outer surface. Open it in a slicer to prepare a 3D print, or in a mesh viewer to inspect it. STL does not store units; use millimeters when importing your delivered files. It is possible to repair an STL, but changing its original design dimensions is harder than editing STEP.</span><span class="ja" lang="ja">表面を三角形の面で表すメッシュデータです。スライサーで開いて3Dプリントの準備をしたり、ビューアーで確認したりできます。STLには単位情報が含まれないため、納品ファイルはミリメートルで読み込んでください。修復はできますが、設計寸法の変更はSTEPより難しくなります。</span></p></article>
+    <article data-fmt="3MF"><h3>3MF</h3><p><span class="en">A print package that stores units and can hold several objects, their positions on the build plate and, depending on the slicer, print settings. Open it in your slicer and check that the selected printer and filament match yours before printing.</span><span class="ja" lang="ja">単位や複数のオブジェクト、プリントプレート上の配置を保存できるデータです。スライサーによっては印刷設定も含まれます。スライサーで開き、プリンターとフィラメントがお使いのものに合っているか確認してください。</span></p></article>
+    <article data-fmt="STEP"><h3>STEP (.step / .stp)</h3><p><span class="en">A solid CAD model for opening and editing in CAD software. Use it to measure precise features, change dimensions or place the part into an assembly. It does not necessarily include the original feature history. Export an STL or 3MF before printing. STEP is included only when it is part of your order.</span><span class="ja" lang="ja">CADソフトで開いたり編集したりできるソリッドデータです。正確な寸法の確認、寸法変更、組み立てへの組み込みに使います。元の設計履歴が含まれない場合もあります。印刷前にSTLまたは3MFに書き出してください。STEPは、ご注文に含まれる場合のみ納品します。</span></p></article>
+  </div>
+  <h3><span class="en">Print tips</span><span class="ja" lang="ja">印刷のヒント</span></h3>
+  <ul class="checks">
+    <li><span class="en"><strong>Check the size first.</strong> Compare the dimensions in your slicer with the dimensions you ordered. A model that is 25.4 times too large or too small was probably imported with the wrong units.</span><span class="ja" lang="ja"><strong>最初にサイズを確認。</strong> スライサー上の寸法と注文時の寸法を比べてください。25.4倍ずれている場合は、インチとミリメートルを間違えている可能性があります。</span></li>
+    <li><span class="en"><strong>Start with a flat face down.</strong> Use 0.20 mm layers as a starting point; try 0.16 mm for finer detail.</span><span class="ja" lang="ja"><strong>平らな面を下にして配置。</strong> 積層ピッチは0.20mmから始め、細かい部分には0.16mmも試してください。</span></li>
+    <li><span class="en"><strong>Starting settings for PLA Basic:</strong> 220°C nozzle, 65°C bed on a textured plate, 3–4 walls and about 20–25% infill. Follow the filament maker's settings if they differ.</span><span class="ja" lang="ja"><strong>PLA Basicの初期設定：</strong> ノズル220°C、テクスチャードプレートのベッド65°C、壁3〜4周、充填率20〜25%程度。フィラメントメーカーの推奨値が異なる場合は、そちらに従ってください。</span></li>
+    <li><span class="en"><strong>Use supports for steep overhangs.</strong> Check the slicer preview layer by layer before starting a long print.</span><span class="ja" lang="ja"><strong>急なオーバーハングにはサポートを使用。</strong> 長時間の印刷を始める前に、スライサーのプレビューを層ごとに確認してください。</span></li>
+    <li><span class="en"><strong>Test-fit mating parts.</strong> Print a small joint or a single piece first when several parts must fit together. Let the bed cool before removing the print.</span><span class="ja" lang="ja"><strong>組み合わせる部品は試し刷り。</strong> 複数の部品を合わせる場合は、接合部や小さい部品を先に印刷して確認してください。ベッドが冷めてから取り外してください。</span></li>
+  </ul>
+  <p class="muted"><span class="en">Need a revision or another format? Message the seller in your original order. Include the file name, your printer, the material and a photo or screenshot. If you ordered drawing or design files rather than a printable model, the notes delivered with that order take priority.</span><span class="ja" lang="ja">修正や別の形式のファイルが必要な場合は、購入時の取引メッセージでご連絡ください。ファイル名、プリンター、素材、写真やスクリーンショットをお知らせください。印刷用モデル以外の図面や設計ファイルをご注文の場合は、その注文で納品された説明を優先してください。</span></p>
+</section>
+
+<section id="whats-new">
+  <p class="eyebrow">05 / <span class="en">Updates</span><span class="ja" lang="ja">更新</span></p>
+  <h2><span class="en">What's new</span><span class="ja" lang="ja">新着情報</span></h2>
+  <!-- Add new updates at the top of this list. Keep the same section IDs. -->
+  <ul class="timeline" id="updates">
+    <li><time datetime="2027-01-01">2027-01-01</time><p><span class="en">This Buyer Hub is now open in English and Japanese, with walker assembly steps, care notes for custom prints, classroom plans and file-format help.</span><span class="ja" lang="ja">購入者サポートページを英語と日本語で公開しました。歩行ロボットの組み立て手順、カスタムプリントのお手入れ、教室向け教材の予定、ファイル形式の説明をご覧いただけます。</span></p></li>
+  </ul>
+  <p><span class="en">Coming to this page: assembly videos, replacement and add-on parts, updated files and new lessons. We will list each addition here when it is ready.</span><span class="ja" lang="ja">今後、組み立て動画、交換用・追加パーツ、更新ファイル、新しいレッスンを追加する予定です。準備できたものから、このページでお知らせします。</span></p>
+</section>
+
+<section id="repeat-buyer">
+  <p class="eyebrow">06 / <span class="en">For returning buyers</span><span class="ja" lang="ja">再購入のお客様へ</span></p>
+  <h2><span class="en">Your next order</span><span class="ja" lang="ja">次回のご注文</span></h2>
+  <div class="coupon">
+    <p class="code">REPEAT10 – 10% off your next order (ask in your order message)</p>
+    <span class="ja" lang="ja">REPEAT10：次回のご注文が10%割引です。注文メッセージでお申し出ください。</span>
+    <button type="button" id="copy-code"><span class="en">Copy REPEAT10</span><span class="ja" lang="ja">REPEAT10をコピー</span></button>
+    <span id="copy-status" role="status"></span>
+  </div>
+  <p><span class="en">Redeem REPEAT10 through the platform you bought on. Before placing your next order, ask the seller in your order message there for 10% off. The seller will arrange the discount through that same platform, following its rules. This code is not applied automatically.</span><span class="ja" lang="ja">REPEAT10は、ご購入いただいたサービス上でご利用いただけます。次回のご注文前に、そのサービスのメッセージで販売者に10%割引についてお申し出ください。販売者が、同じサービス上でそのサービスのルールに沿って割引を適用します。割引は自動では適用されません。</span></p>
+  <p class="muted"><span class="en">Keep this page bookmarked. When something new is ready, scan the same card again.</span><span class="ja" lang="ja">このページをブックマークして、新しい情報を同じカードからご確認ください。</span></p>
+</section>
+</main>
+<footer class="wrap"><section>d.plomatic robotics LLC · David Patchanian, Founder</section></footer>
+
+<style>
+/* design-decisions: system sans-serif for fast mobile reading in English and Japanese; monospace for codes and measurements. Blue marks controls and progress; dark ink carries the manual content. */
+:root{--bg:#f7f6f1;--surface:#fff;--ink:#17211e;--muted:#52605a;--line:#d7dcd3;--accent:#1257c5;--soft:#e8effb;--onaccent:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--surface:#1b231f;--ink:#edf1ea;--muted:#b0bdb5;--line:#34433b;--accent:#8db8ff;--soft:#1d3150;--onaccent:#0b1b35;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding-left:20px;padding-right:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.06;letter-spacing:-.045em;margin:12px 0 24px}
+h2{font-size:clamp(28px,6vw,38px);line-height:1.18;letter-spacing:-.03em;margin:0 0 18px}
+h3{font-size:20px;line-height:1.35;margin:28px 0 12px}
+p{margin:0 0 16px}
+a{color:var(--accent)}
+.ja{display:none}
+html[lang=ja] .ja{display:revert}
+html[lang=ja] .en{display:none}
+html[lang=ja] h1,html[lang=ja] h2{letter-spacing:-.01em;line-height:1.3}
+.intro{padding:40px 0 40px}
+.lede{font-size:19px;color:var(--muted)}
+.eyebrow{font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--accent);margin-bottom:12px}
+main>section:not(.intro){padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover,nav a.active{border-color:var(--accent);color:var(--accent)}
+nav a.accent{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+button{font:inherit;cursor:pointer}
+#lang,.choices button,#copy-code{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:15px;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note,.landed{background:var(--soft);padding:16px;border-radius:8px;margin:20px 0}
+.note p{margin:0}
+.specs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:24px 0;background:var(--surface)}
+.specs div{padding:14px 16px;border-bottom:1px solid var(--line)}
+.specs div:nth-last-child(-n+2){border-bottom:0}
+dt{font-size:13px;color:var(--muted)}dd{margin:2px 0 0;font-weight:650}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;margin:24px 0}
+.panel h3:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
+.steps{list-style:none;counter-reset:step;padding:0;margin:16px 0}
+.steps li{counter-increment:step;border-bottom:1px solid var(--line)}
+.steps label{display:flex;gap:14px;padding:16px 0;cursor:pointer}
+.steps input{appearance:none;flex:0 0 28px;width:28px;height:28px;border:1.5px solid var(--muted);border-radius:8px;margin:2px 0 0;background:var(--surface);display:grid;place-content:center;cursor:pointer}
+.steps input::before{content:counter(step);font:600 13px ui-monospace,monospace}
+.steps input:checked{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.steps input:checked::before{content:"✓"}
+.stepbody{display:block;margin-top:4px;color:var(--muted)}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.textbtn{border:0;background:none;color:var(--accent);padding:8px;font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:8px;overflow:hidden}
+#progress-bar{height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.controls{display:grid;gap:16px;margin-top:16px}
+.controls label{display:block;font-size:15px}
+input[type=text],input[type=number]{display:block;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{display:block;width:100%;accent-color:var(--accent);margin:16px 0;min-height:24px}
+#ramp{display:block;width:100%;max-width:420px;margin:20px auto 8px}
+#ramp path{fill:none;stroke:var(--line);stroke-width:2}
+#ramp #ramp-shape{fill:var(--soft);stroke:var(--accent);stroke-width:3}
+ul,main ol{padding-left:24px}main ol.steps{padding:0}
+ul{margin:12px 0 16px}ul li,main ol:not(.steps) li{margin:10px 0}
+.muted{color:var(--muted);font-size:15px}
+.keypreview{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:20px 0 8px;color:var(--ink);font-size:36px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.keypreview svg{flex:none;color:var(--accent)}
+#prints{scroll-margin-top:12px}
+.timeline{list-style:none;padding:0 0 0 20px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:4px 0 12px}
+.timeline li::before{content:"";position:absolute;width:10px;height:10px;background:var(--accent);border-radius:50%;left:-27px;top:13px}
+time{font:600 13px ui-monospace,monospace;color:var(--accent);display:block;margin-bottom:4px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.choices button[aria-pressed=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.formats article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;margin:12px 0}
+.formats h3{margin-top:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}
+.formats article p{margin:0}
+.coupon{background:var(--soft);border:2px dashed var(--accent);border-radius:8px;padding:24px;margin:24px 0}
+.coupon .code{font-size:26px;font-weight:800;line-height:1.25}
+.coupon .ja{display:none;margin-bottom:12px}
+html[lang=ja] .coupon .ja{display:block}
+#copy-code{margin-top:8px;margin-right:12px}
+#copy-status{font-size:14px}
+footer{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(min-width:640px){.specs{grid-template-columns:repeat(4,1fr)}.specs div{border-bottom:0;border-right:1px solid var(--line)}.specs div:last-child{border-right:0}.controls{grid-template-columns:1fr 1fr;align-items:start}.intro{padding-top:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{button,nav,.controls input{display:none!important}.formats article[hidden]{display:block!important}body{background:#fff;color:#000}}
+</style>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const sources = {walker:"walker",keychain:"keychains",prints:"prints",classroom:"classroom",design:"design"};
+  const names = {
+    walker:["ResonantRunner walker kit","ResonantRunner 歩行ロボットキット"],
+    keychain:["Name keychains","ネームキーホルダー"],
+    prints:["Custom prints","カスタムプリント"],
+    classroom:["STEM Classroom Pack","STEM教室向け教材"],
+    design:["Custom 3D design and CAD","3Dデザイン・CAD"]
+  };
+  const src = new URLSearchParams(location.search).get("src");
+  let lang = "en";
+  try { lang = localStorage.getItem("dplomatic-lang") || ((navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en"); } catch(e) {}
+  const checks = Array.from(document.querySelectorAll(".stepcheck"));
+  const tr = (en,ja) => lang === "ja" ? ja : en;
+
+  function updateProgress(){
+    const n = checks.filter(c=>c.checked).length;
+    $("progress-text").textContent = tr(n + " of " + checks.length + " steps completed", checks.length + "ステップ中 " + n + "ステップ完了");
+    $("progress-bar").style.width = (100*n/checks.length) + "%";
+  }
+  function updateRamp(){
+    const input = $("board");
+    let len = Number(input.value);
+    const angle = Number($("angle").value);
+    $("angle-out").textContent = angle;
+    const visual = Math.sin(angle*Math.PI/180)*290;
+    $("ramp-shape").setAttribute("d", "M10 105 L" + (310) + " " + (105-visual) + " L310 105 Z");
+    if(!Number.isFinite(len) || len<=0){$("rise").textContent=tr("Enter a board length greater than zero.","0より大きい板の長さを入力してください。");return;}
+    const rise = Math.round(len*Math.sin(angle*Math.PI/180));
+    $("rise").textContent = tr("Raise one end by about " + rise + " mm.","片方の端を約" + rise + "mm持ち上げてください。");
+  }
+  function updateName(){
+    const v=$("name-input").value;
+    $("name-preview").textContent=v || "—";
+    const n=Array.from(v).length;
+    $("name-count").textContent=tr(n+" / 8 characters",n+" / 8文字");
+  }
+  function updateEnergy(){
+    const a=Number($("lesson-angle").value);
+    const h=.8*Math.sin(a*Math.PI/180);
+    const e=.5*9.8*h;
+    $("energy").textContent=tr(a+"°: height "+(h*100).toFixed(1)+" cm · energy "+e.toFixed(2)+" J (0.5 × 9.8 × height in meters)",a+"°：高さ "+(h*100).toFixed(1)+"cm · エネルギー "+e.toFixed(2)+"J（0.5 × 9.8 × 高さ［m］）");
+  }
+  function setLang(next){
+    lang=next==="ja"?"ja":"en";
+    document.documentElement.lang=lang;
+    $("lang").textContent=lang==="ja"?"English":"日本語";
+    $("lang").setAttribute("aria-label",lang==="ja"?"Switch to English":"日本語に切り替え");
+    if(Object.prototype.hasOwnProperty.call(sources,src||"")){
+      const box=$("landed"); box.hidden=false; box.textContent="";
+      const a=document.createElement("a");
+      a.href="#"+sources[src]; a.target="_blank"; a.rel="noopener noreferrer";
+      a.textContent=tr("Go to your "+names[src][0]+" help","「"+names[src][1]+"」のサポートへ");
+      box.appendChild(a);
+    }
+    $("copy-status").textContent="";
+    updateProgress();updateRamp();updateName();updateEnergy();
+  }
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem("dplomatic-walker-steps")||"[]");}catch(e){}
+  checks.forEach((c,i)=>{c.checked=Array.isArray(saved)&&saved[i]===true;c.addEventListener("change",()=>{save();updateProgress();});});
+  function save(){try{localStorage.setItem("dplomatic-walker-steps",JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+  $("reset-steps").addEventListener("click",()=>{checks.forEach(c=>c.checked=false);save();updateProgress();});
+  $("lang").addEventListener("click",()=>{setLang(lang==="ja"?"en":"ja");try{localStorage.setItem("dplomatic-lang",lang);}catch(e){}});
+  $("board").addEventListener("input",updateRamp);
+  $("angle").addEventListener("input",updateRamp);
+  $("name-input").addEventListener("input",updateName);
+  $("lesson-angle").addEventListener("input",updateEnergy);
+
+  document.querySelectorAll(".choices button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll(".choices button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+      const target=document.querySelector('[data-fmt="'+btn.dataset.format+'"]');
+      document.querySelectorAll(".formats article").forEach(a=>{a.style.borderColor="";});
+      if(target){target.style.borderColor="var(--accent)";target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});}
+    });
+  });
+  $("copy-code").addEventListener("click",async()=>{
+    let ok=false;
+    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText("REPEAT10");ok=true;}}catch(e){}
+    if(!ok){
+      const area=document.createElement("textarea");area.value="REPEAT10";area.style.position="fixed";area.style.opacity="0";
+      document.body.appendChild(area);area.select();
+      try{ok=document.execCommand("copy");}catch(e){}
+      area.remove();$("copy-code").focus();
+    }
+    $("copy-status").textContent=ok?tr("Copied.","コピーしました。"):tr("Use the code REPEAT10 shown above.","上に表示されたREPEAT10をご利用ください。");
+  });
+  function go(id, smooth){
+    const el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto",block:"start"});
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    e.preventDefault();
+    const id=a.getAttribute("href").slice(1);
+    try{history.replaceState(null,"",location.pathname+location.search+"#"+id);}catch(err){location.hash=id;}
+    go(id,true);mark();
+  });
+  function mark(){
+    document.querySelectorAll("nav a").forEach(a=>{
+      const h=location.hash==="#prints"?"#keychains":location.hash;
+      a.classList.toggle("active",a.getAttribute("href")===h);
+    });
+  }
+  setLang(lang);
+  function initial(){
+    const hash=decodeURIComponent(location.hash.slice(1));
+    const target=hash&&document.getElementById(hash)?hash:(Object.prototype.hasOwnProperty.call(sources,src||"")?sources[src]:"");
+    if(target)go(target,false);
+    mark();
+  }
+  window.addEventListener("hashchange",()=>{mark();});
+  if(document.readyState==="complete")initial();else window.addEventListener("load",initial);
+})();
+</script>
+</body>
+</html>
